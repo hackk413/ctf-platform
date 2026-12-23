@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T11:01:39.146Z",
+  "updatedAt": "2026-12-23T11:12:23.133Z",
   "status": "ok",
   "summary": {
     "vulnerabilities": 31,
@@ -7,9 +7,9 @@
     "releases": 30,
     "techniques": 30,
     "signals": 200,
-    "advisoriesCount": 231,
+    "advisoriesCount": 233,
     "criticalAdvisories": 12,
-    "zeroDaysCount": 224
+    "zeroDaysCount": 226
   },
   "curriculum": [
     {
@@ -12065,6 +12065,102 @@
           "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-155112 Detection Signal\"; content:\"CVE-2026-155112\"; sid:3999999; rev:1;)"
         }
       }
+    },
+    {
+      "id": "cve-2026-138442",
+      "cve": "CVE-2026-138442",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "severity": "HIGH",
+      "cvss": 8.8,
+      "category": "web security",
+      "status": "CISA Known Exploited (Active Threat)",
+      "isHistoric": false,
+      "isZeroDay": true,
+      "disclosureDate": "2026-12-22",
+      "discoveredBy": {
+        "name": "Reported to CISA KEV Catalog",
+        "organization": "CISA / Threat Intelligence Community",
+        "role": "Vulnerability Monitoring",
+        "details": "CISA Cybersecurity Advisories (US-CERT)"
+      },
+      "affected": {
+        "vendor": "Disclosed Vendor",
+        "product": "Disclosed Software",
+        "versions": "See CISA KEV security bulletin",
+        "ecosystem": "web security"
+      },
+      "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added two new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-138442\" target=\"_blank\">CVE-2026-138442</a> ServiceNow AI Platform Unsafe Reflection Vulnerability</li> <li><a href=\"https://w",
+      "research": {
+        "rootCause": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added two new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-138442\" target=\"_blank\">CVE-2026-138442</a> ServiceNow AI Platform Unsafe Reflection Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-145459\" target=\"_blank\">CVE-2026-145459</a> Apple iOS and iPadOS SQL Injection Vulnerability</li> </ul> <p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p> </div> <div class=\"OutlineElement Ltr SCXW1462417 BCX8\"",
+        "exploitMechanics": "Threat actors deliver targeted payloads triggering the flaw. Remediate immediately per vendor advisory.",
+        "diagram": "[ Attacker ] ---> [ Network Request ] ---> [ Target Asset ] ---> [ State Compromise ]",
+        "technicalImpact": "Active exploitation observed across Internet-facing infrastructure.",
+        "cwe": "CWE-Other"
+      },
+      "remediation": {
+        "immediateAction": "Apply vendor security update or disconnect vulnerable device from public networks.",
+        "commands": [
+          "# Check vendor patch notes and apply latest security updates immediately",
+          "# Verify exposed service ports: nmap -sV -p- <target-host>"
+        ],
+        "mitigations": [
+          "Isolate affected host from untrusted subnets.",
+          "Review audit logs for anomalous connections."
+        ],
+        "detection": {
+          "sigma": "title: CVE-2026-138442 Potential Activity\nstatus: high\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cve: 'CVE-2026-138442'\n  condition: selection",
+          "yara": "rule CVE_CVE_2026_138442 { strings: $cve = \"CVE-2026-138442\" condition: any of them }",
+          "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-138442 Detection Signal\"; content:\"CVE-2026-138442\"; sid:3999999; rev:1;)"
+        }
+      }
+    },
+    {
+      "id": "cve-2026-145459",
+      "cve": "CVE-2026-145459",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "severity": "EXPLOITED",
+      "cvss": 8.8,
+      "category": "web security",
+      "status": "CISA Known Exploited (Active Threat)",
+      "isHistoric": false,
+      "isZeroDay": true,
+      "disclosureDate": "2026-12-22",
+      "discoveredBy": {
+        "name": "Reported to CISA KEV Catalog",
+        "organization": "CISA / Threat Intelligence Community",
+        "role": "Vulnerability Monitoring",
+        "details": "CISA Known Exploited Vulnerabilities"
+      },
+      "affected": {
+        "vendor": "Disclosed Vendor",
+        "product": "iOS and iPadOS",
+        "versions": "See CISA KEV security bulletin",
+        "ecosystem": "web security"
+      },
+      "summary": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "research": {
+        "rootCause": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+        "exploitMechanics": "Threat actors deliver targeted payloads triggering the flaw. Remediate immediately per vendor advisory.",
+        "diagram": "[ Attacker ] ---> [ Network Request ] ---> [ iOS and iPadOS ] ---> [ State Compromise ]",
+        "technicalImpact": "Active exploitation observed across Internet-facing infrastructure.",
+        "cwe": "CWE-Other"
+      },
+      "remediation": {
+        "immediateAction": "Apply vendor security update or disconnect vulnerable device from public networks.",
+        "commands": [
+          "# Check vendor patch notes and apply latest security updates immediately",
+          "# Verify exposed service ports: nmap -sV -p- <target-host>"
+        ],
+        "mitigations": [
+          "Isolate affected host from untrusted subnets.",
+          "Review audit logs for anomalous connections."
+        ],
+        "detection": {
+          "sigma": "title: CVE-2026-145459 Potential Activity\nstatus: high\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cve: 'CVE-2026-145459'\n  condition: selection",
+          "yara": "rule CVE_CVE_2026_145459 { strings: $cve = \"CVE-2026-145459\" condition: any of them }",
+          "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-145459 Detection Signal\"; content:\"CVE-2026-145459\"; sid:3999999; rev:1;)"
+        }
+      }
     }
   ],
   "items": [
@@ -12073,7 +12169,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: 7z",
       "summary": "7z can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12085,7 +12181,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: R",
       "summary": "R can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12097,7 +12193,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aa-exec",
       "summary": "aa-exec can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12109,7 +12205,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ab",
       "summary": "ab can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12121,7 +12217,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: acr",
       "summary": "acr can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12133,7 +12229,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: agetty",
       "summary": "agetty can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12145,7 +12241,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: alpine",
       "summary": "alpine can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12157,7 +12253,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ansible-playbook",
       "summary": "ansible-playbook can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12169,7 +12265,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ansible-test",
       "summary": "ansible-test can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12181,7 +12277,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aoss",
       "summary": "aoss can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12193,7 +12289,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apache2",
       "summary": "apache2 can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12205,7 +12301,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apache2ctl",
       "summary": "apache2ctl can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12217,7 +12313,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apport-cli",
       "summary": "apport-cli can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12229,7 +12325,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apt",
       "summary": "apt can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12241,7 +12337,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apt-get",
       "summary": "apt-get can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12253,7 +12349,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aptitude",
       "summary": "aptitude can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12265,7 +12361,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ar",
       "summary": "ar can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12277,7 +12373,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arch-nspawn",
       "summary": "arch-nspawn can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12289,7 +12385,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aria2c",
       "summary": "aria2c can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12301,7 +12397,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arj",
       "summary": "arj can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12313,7 +12409,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arp",
       "summary": "arp can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12325,7 +12421,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: as",
       "summary": "as can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12337,7 +12433,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ascii-xfr",
       "summary": "ascii-xfr can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12349,7 +12445,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ascii85",
       "summary": "ascii85 can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12361,7 +12457,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ash",
       "summary": "ash can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12373,7 +12469,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aspell",
       "summary": "aspell can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12385,7 +12481,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: asterisk",
       "summary": "asterisk can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12397,7 +12493,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: at",
       "summary": "at can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12409,7 +12505,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: atobm",
       "summary": "atobm can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12421,12 +12517,241 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: autoconf",
       "summary": "autoconf can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-22T11:01:39.146Z",
+      "date": "2026-12-23T11:12:23.133Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
       "sourceUrl": "https://gtfobins.github.io/gtfobins/autoconf/",
       "details": "autoconf can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f."
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-23T10-40-05-000Z",
+      "kind": "RESEARCH",
+      "title": "Financial services giant Voya discloses data breach affecting advisors",
+      "summary": "",
+      "date": "2026-12-23T10:40:05.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-23T10-00-46-000Z",
+      "kind": "RESEARCH",
+      "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+      "summary": "",
+      "date": "2026-12-23T10:00:46.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-23T09-34-17-000Z",
+      "kind": "RESEARCH",
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "summary": "",
+      "date": "2026-12-23T09:34:17.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-23T08-30-49-000Z",
+      "kind": "RESEARCH",
+      "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+      "summary": "",
+      "date": "2026-12-23T08:30:49.000Z",
+      "severity": "info",
+      "topic": "cryptography",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-23T08-21-46-000Z",
+      "kind": "RESEARCH",
+      "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+      "summary": "",
+      "date": "2026-12-23T08:21:46.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-23T08-06-55-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+      "summary": "",
+      "date": "2026-12-23T08:06:55.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T22-32-06-000Z",
+      "kind": "RESEARCH",
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "summary": "",
+      "date": "2026-12-22T22:32:06.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T21-25-12-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "summary": "",
+      "date": "2026-12-22T21:25:12.000Z",
+      "severity": "info",
+      "topic": "cloud and containers",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T18-50-58-000Z",
+      "kind": "RESEARCH",
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "summary": "",
+      "date": "2026-12-22T18:50:58.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-22T17-42-41-000Z",
+      "kind": "RESEARCH",
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "summary": "",
+      "date": "2026-12-22T17:42:41.000Z",
+      "severity": "info",
+      "topic": "cryptography",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-22T17-31-20-000Z",
+      "kind": "RESEARCH",
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "summary": "",
+      "date": "2026-12-22T17:31:20.000Z",
+      "severity": "info",
+      "topic": "cryptography",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T16-32-08-000Z",
+      "kind": "RESEARCH",
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "summary": "",
+      "date": "2026-12-22T16:32:08.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T15-36-47-000Z",
+      "kind": "RESEARCH",
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "summary": "",
+      "date": "2026-12-22T15:36:47.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-22T14-53-38-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "summary": "",
+      "date": "2026-12-22T14:53:38.000Z",
+      "severity": "info",
+      "topic": "cloud and containers",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T12-17-34-000Z",
+      "kind": "RESEARCH",
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "summary": "",
+      "date": "2026-12-22T12:17:34.000Z",
+      "severity": "info",
+      "topic": "web security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-22T12-01-04-000Z",
+      "kind": "RESEARCH",
+      "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "summary": "",
+      "date": "2026-12-22T12:01:04.000Z",
+      "severity": "info",
+      "topic": "binary exploitation",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "details": ""
+    },
+    {
+      "id": "signal:cisa-advisories:CVE-2026-138442",
+      "kind": "CVE",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added two new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-138442\" target=\"_blank\">CVE-2026-138442</a> ServiceNow AI Platform Unsafe Reflection Vulnerability</li> <li><a href=\"https://w",
+      "date": "2026-12-22T12:00:00.000Z",
+      "severity": "high",
+      "topic": "web security",
+      "source": "CISA Cybersecurity Advisories (US-CERT)",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "cve": "CVE-2026-138442",
+      "details": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added two new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-138442\" target=\"_blank\">CVE-2026-138442</a> ServiceNow AI Platform Unsafe Reflection Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-145459\" target=\"_blank\">CVE-2026-145459</a> Apple iOS and iPadOS SQL Injection Vulnerability</li> </ul> <p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p> </div> <div class=\"OutlineElement Ltr SCXW1462417 BCX8\""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-22T12-00-00-000Z",
+      "kind": "RESEARCH",
+      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+      "summary": "",
+      "date": "2026-12-22T12:00:00.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-22T11-11-31-000Z",
+      "kind": "RESEARCH",
+      "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+      "summary": "",
+      "date": "2026-12-22T11:11:31.000Z",
+      "severity": "info",
+      "topic": "cloud and containers",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+      "details": ""
     },
     {
       "id": "signal:bleepingcomputer:2026-12-22T10-05-05-000Z",
@@ -12443,7 +12768,7 @@
     {
       "id": "signal:bleepingcomputer:2026-12-22T09-01-11-000Z",
       "kind": "RESEARCH",
-      "title": "US charges ShinyHunters members of operating BreachForums hacker forum",
+      "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
       "summary": "",
       "date": "2026-12-22T09:01:11.000Z",
       "severity": "info",
@@ -12513,6 +12838,34 @@
       "details": ""
     },
     {
+      "id": "kev:CVE-2026-138442",
+      "kind": "KEV",
+      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "date": "2026-12-22T00:00:00.000Z",
+      "severity": "exploited",
+      "topic": "general security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "cve": "CVE-2026-138442",
+      "product": "ServiceNow AI Platform",
+      "details": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance."
+    },
+    {
+      "id": "kev:CVE-2026-145459",
+      "kind": "KEV",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "summary": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "date": "2026-12-22T00:00:00.000Z",
+      "severity": "exploited",
+      "topic": "web security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "cve": "CVE-2026-145459",
+      "product": "iOS and iPadOS",
+      "details": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution."
+    },
+    {
       "id": "signal:bleepingcomputer:2026-12-21T23-00-16-000Z",
       "kind": "RESEARCH",
       "title": "Yazio data breach exposes personal data of 26.5 million users",
@@ -12573,222 +12926,6 @@
       "details": ""
     },
     {
-      "id": "signal:the-hacker-news:2026-12-21T18-09-44-000Z",
-      "kind": "RESEARCH",
-      "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
-      "summary": "",
-      "date": "2026-12-21T18:09:44.000Z",
-      "severity": "info",
-      "topic": "osint",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T17-56-57-000Z",
-      "kind": "RESEARCH",
-      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
-      "summary": "",
-      "date": "2026-12-21T17:56:57.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T16-01-21-000Z",
-      "kind": "RESEARCH",
-      "title": "LastPass warns of new phishing attacks targeting master passwords",
-      "summary": "",
-      "date": "2026-12-21T16:01:21.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T15-26-55-000Z",
-      "kind": "RESEARCH",
-      "title": "Coinbase discloses vendor data breach exposing KYC verification info",
-      "summary": "",
-      "date": "2026-12-21T15:26:55.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T15-10-41-000Z",
-      "kind": "RESEARCH",
-      "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
-      "summary": "",
-      "date": "2026-12-21T15:10:41.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T15-01-11-000Z",
-      "kind": "RESEARCH",
-      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
-      "summary": "",
-      "date": "2026-12-21T15:01:11.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T12-56-24-000Z",
-      "kind": "RESEARCH",
-      "title": "Nestlé data breach exposed information of 1 million accounts",
-      "summary": "",
-      "date": "2026-12-21T12:56:24.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T12-29-54-000Z",
-      "kind": "RESEARCH",
-      "title": "Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
-      "summary": "",
-      "date": "2026-12-21T12:29:54.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T12-21-36-000Z",
-      "kind": "RESEARCH",
-      "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
-      "summary": "",
-      "date": "2026-12-21T12:21:36.000Z",
-      "severity": "info",
-      "topic": "software supply chain",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T11-38-02-000Z",
-      "kind": "RESEARCH",
-      "title": "European railway operator Eurostar discloses data breach",
-      "summary": "",
-      "date": "2026-12-21T11:38:02.000Z",
-      "severity": "info",
-      "topic": "binary exploitation",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T11-30-25-000Z",
-      "kind": "RESEARCH",
-      "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
-      "summary": "",
-      "date": "2026-12-21T11:30:25.000Z",
-      "severity": "info",
-      "topic": "cryptography",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T11-30-00-000Z",
-      "kind": "RESEARCH",
-      "title": "Your Post-Quantum Migration Needs Five Deadlines",
-      "summary": "",
-      "date": "2026-12-21T11:30:00.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-21T07-27-23-000Z",
-      "kind": "RESEARCH",
-      "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
-      "summary": "",
-      "date": "2026-12-21T07:27:23.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-21T03-53-54-000Z",
-      "kind": "RESEARCH",
-      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
-      "summary": "",
-      "date": "2026-12-21T03:53:54.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-20T15-26-44-000Z",
-      "kind": "RESEARCH",
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-      "summary": "",
-      "date": "2026-12-20T15:26:44.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-19T15-26-32-000Z",
-      "kind": "RESEARCH",
-      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-      "summary": "",
-      "date": "2026-12-19T15:26:32.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-19T15-17-34-000Z",
-      "kind": "RESEARCH",
-      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-      "summary": "",
-      "date": "2026-12-19T15:17:34.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-18T22-41-27-000Z",
-      "kind": "RESEARCH",
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "summary": "",
-      "date": "2026-12-18T22:41:27.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "details": ""
-    },
-    {
       "id": "signal:cisa-advisories:CVE-2026-146857",
       "kind": "CVE",
       "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
@@ -12818,7 +12955,7 @@
       "id": "kev:CVE-2026-152070",
       "kind": "KEV",
       "title": "Acronis Backup Improper Authorization Vulnerability",
-      "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
       "date": "2026-12-18T00:00:00.000Z",
       "severity": "exploited",
       "topic": "identity and access",
@@ -12826,7 +12963,7 @@
       "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
       "cve": "CVE-2026-152070",
       "product": "Acronis Backup",
-      "details": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation."
+      "details": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation."
     },
     {
       "id": "kev:CVE-2026-152079",
@@ -13072,19 +13209,6 @@
       "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-01.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.</strong></p> <p>The following versions of OFFIS DCMTK are affected:</p> <ul> <li>Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <td>v3 7.5</td>"
     },
     {
-      "id": "signal:cisa-advisories:CVE-2026-144285",
-      "kind": "CVE",
-      "title": "Netis Systems MW5360",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p> <p>The following versions of Netis Systems MW5360 are affected:</p> <ul> <li>MW5360 Router <",
-      "date": "2026-12-17T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-      "cve": "CVE-2026-144285",
-      "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p> <p>The following versions of Netis Systems MW5360 are affected:</p> <ul> <li>MW5360 Router <=V1.0.1.7563 (CVE-2026-144285)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <"
-    },
-    {
       "id": "signal:cisa-advisories:CVE-2026-123793",
       "kind": "CVE",
       "title": "LPD-MAX LPD-503",
@@ -13109,6 +13233,19 @@
       "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
       "cve": "CVE-2026-155310",
       "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-02.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code.</strong></p> <p>The following versions of Oxford Instruments Imaris Viewer are affected:</p> <ul> <li>Imaris Viewer <=11.01 (CVE-2026-155310, CVE-2026-155311)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <td>v3 7.8</td> <td>Oxford Instruments<"
+    },
+    {
+      "id": "signal:cisa-advisories:CVE-2026-144285",
+      "kind": "CVE",
+      "title": "Netis Systems MW5360",
+      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p> <p>The following versions of Netis Systems MW5360 are affected:</p> <ul> <li>MW5360 Router <",
+      "date": "2026-12-17T12:00:00.000Z",
+      "severity": "high",
+      "topic": "web security",
+      "source": "CISA Cybersecurity Advisories (US-CERT)",
+      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "cve": "CVE-2026-144285",
+      "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-06.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.</strong></p> <p>The following versions of Netis Systems MW5360 are affected:</p> <ul> <li>MW5360 Router <=V1.0.1.7563 (CVE-2026-144285)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <"
     },
     {
       "id": "kev:CVE-2026-151754",
@@ -13151,47 +13288,6 @@
       "cve": "CVE-2026-133146",
       "product": "PingAM",
       "details": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps."
-    },
-    {
-      "id": "signal:cisa-advisories:CVE-2022-0342",
-      "kind": "CVE",
-      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
-      "summary": "<p>CISA has added 22 new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-0342\" target=\"_blank\"><u>CVE-2022-0342</u></a> Zyxel Multiple Firewalls Improper Authentication Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-26771\"",
-      "date": "2026-12-16T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-      "cve": "CVE-2022-0342",
-      "details": "<p>CISA has added 22 new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-0342\" target=\"_blank\"><u>CVE-2022-0342</u></a> Zyxel Multiple Firewalls Improper Authentication Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-26771\" target=\"_blank\"><u>CVE-2022-26771</u></a> Apple Multiple Products Out-of-Bounds Write Vulnerability&nbsp;</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-32793\" target=\"_blank\"><u>CVE-2022-32793</u></a> Apple Multiple Products Out-of-Bounds Write Vulnerability&nbsp;&nbsp;</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-"
-    },
-    {
-      "id": "kev:CVE-2022-32793",
-      "kind": "KEV",
-      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "summary": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
-      "date": "2026-12-16T00:00:00.000Z",
-      "severity": "exploited",
-      "topic": "digital forensics",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
-      "cve": "CVE-2022-32793",
-      "product": "Multiple Products",
-      "details": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory."
-    },
-    {
-      "id": "kev:CVE-2022-26771",
-      "kind": "KEV",
-      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "summary": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
-      "date": "2026-12-16T00:00:00.000Z",
-      "severity": "exploited",
-      "topic": "digital forensics",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
-      "cve": "CVE-2022-26771",
-      "product": "Multiple Products",
-      "details": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator."
     }
   ],
   "topicSignals": [
@@ -13212,12 +13308,12 @@
     },
     {
       "topic": "general security",
-      "count": 28,
+      "count": 25,
       "reason": "Recent source activity is clustering around general security. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "cryptography",
-      "count": 13,
+      "count": 15,
       "reason": "Recent source activity is clustering around cryptography. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
@@ -13226,14 +13322,14 @@
       "reason": "Recent source activity is clustering around linux and systems. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
+      "topic": "cloud and containers",
+      "count": 4,
+      "reason": "Recent source activity is clustering around cloud and containers. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
+    },
+    {
       "topic": "reverse engineering",
       "count": 3,
       "reason": "Recent source activity is clustering around reverse engineering. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
-    },
-    {
-      "topic": "osint",
-      "count": 2,
-      "reason": "Recent source activity is clustering around osint. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "identity and access",
@@ -13246,14 +13342,9 @@
       "reason": "Recent source activity is clustering around digital forensics. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
-      "topic": "cloud and containers",
+      "topic": "osint",
       "count": 1,
-      "reason": "Recent source activity is clustering around cloud and containers. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
-    },
-    {
-      "topic": "software supply chain",
-      "count": 1,
-      "reason": "Recent source activity is clustering around software supply chain. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
+      "reason": "Recent source activity is clustering around osint. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     }
   ],
   "sources": [
