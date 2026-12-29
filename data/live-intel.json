@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T12:50:09.631Z",
+  "updatedAt": "2026-12-29T12:01:47.063Z",
   "status": "ok",
   "summary": {
     "vulnerabilities": 31,
@@ -7,9 +7,9 @@
     "releases": 30,
     "techniques": 30,
     "signals": 200,
-    "advisoriesCount": 238,
+    "advisoriesCount": 241,
     "criticalAdvisories": 12,
-    "zeroDaysCount": 231
+    "zeroDaysCount": 234
   },
   "curriculum": [
     {
@@ -12401,6 +12401,150 @@
           "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-156569 Detection Signal\"; content:\"CVE-2026-156569\"; sid:3999999; rev:1;)"
         }
       }
+    },
+    {
+      "id": "cve-2026-139968",
+      "cve": "CVE-2026-139968",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "severity": "HIGH",
+      "cvss": 8.8,
+      "category": "web security",
+      "status": "CISA Known Exploited (Active Threat)",
+      "isHistoric": false,
+      "isZeroDay": true,
+      "disclosureDate": "2026-12-28",
+      "discoveredBy": {
+        "name": "Reported to CISA KEV Catalog",
+        "organization": "CISA / Threat Intelligence Community",
+        "role": "Vulnerability Monitoring",
+        "details": "CISA Cybersecurity Advisories (US-CERT)"
+      },
+      "affected": {
+        "vendor": "Disclosed Vendor",
+        "product": "Disclosed Software",
+        "versions": "See CISA KEV security bulletin",
+        "ecosystem": "web security"
+      },
+      "summary": "<p class=\"text-align-justify\">CISA has added three new vulnerabilities to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p> <ul type=\"disc\"> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-139968\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-139968\">CVE-2026-139968</a> Six Apart Movable Type Code Injectio",
+      "research": {
+        "rootCause": "<p class=\"text-align-justify\">CISA has added three new vulnerabilities to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p> <ul type=\"disc\"> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-139968\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-139968\">CVE-2026-139968</a> Six Apart Movable Type Code Injection Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-152654\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-152654\">CVE-2026-152654</a> SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-155",
+        "exploitMechanics": "Threat actors deliver targeted payloads triggering the flaw. Remediate immediately per vendor advisory.",
+        "diagram": "[ Attacker ] ---> [ Network Request ] ---> [ Target Asset ] ---> [ State Compromise ]",
+        "technicalImpact": "Active exploitation observed across Internet-facing infrastructure.",
+        "cwe": "CWE-Other"
+      },
+      "remediation": {
+        "immediateAction": "Apply vendor security update or disconnect vulnerable device from public networks.",
+        "commands": [
+          "# Check vendor patch notes and apply latest security updates immediately",
+          "# Verify exposed service ports: nmap -sV -p- <target-host>"
+        ],
+        "mitigations": [
+          "Isolate affected host from untrusted subnets.",
+          "Review audit logs for anomalous connections."
+        ],
+        "detection": {
+          "sigma": "title: CVE-2026-139968 Potential Activity\nstatus: high\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cve: 'CVE-2026-139968'\n  condition: selection",
+          "yara": "rule CVE_CVE_2026_139968 { strings: $cve = \"CVE-2026-139968\" condition: any of them }",
+          "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-139968 Detection Signal\"; content:\"CVE-2026-139968\"; sid:3999999; rev:1;)"
+        }
+      }
+    },
+    {
+      "id": "cve-2026-152654",
+      "cve": "CVE-2026-152654",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "severity": "EXPLOITED",
+      "cvss": 8.8,
+      "category": "web security",
+      "status": "CISA Known Exploited (Active Threat)",
+      "isHistoric": false,
+      "isZeroDay": true,
+      "disclosureDate": "2026-12-28",
+      "discoveredBy": {
+        "name": "Reported to CISA KEV Catalog",
+        "organization": "CISA / Threat Intelligence Community",
+        "role": "Vulnerability Monitoring",
+        "details": "CISA Known Exploited Vulnerabilities"
+      },
+      "affected": {
+        "vendor": "Disclosed Vendor",
+        "product": "SMA1000 Appliances",
+        "versions": "See CISA KEV security bulletin",
+        "ecosystem": "web security"
+      },
+      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "research": {
+        "rootCause": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+        "exploitMechanics": "Threat actors deliver targeted payloads triggering the flaw. Remediate immediately per vendor advisory.",
+        "diagram": "[ Attacker ] ---> [ Network Request ] ---> [ SMA1000 Appliances ] ---> [ State Compromise ]",
+        "technicalImpact": "Active exploitation observed across Internet-facing infrastructure.",
+        "cwe": "CWE-Other"
+      },
+      "remediation": {
+        "immediateAction": "Apply vendor security update or disconnect vulnerable device from public networks.",
+        "commands": [
+          "# Check vendor patch notes and apply latest security updates immediately",
+          "# Verify exposed service ports: nmap -sV -p- <target-host>"
+        ],
+        "mitigations": [
+          "Isolate affected host from untrusted subnets.",
+          "Review audit logs for anomalous connections."
+        ],
+        "detection": {
+          "sigma": "title: CVE-2026-152654 Potential Activity\nstatus: high\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cve: 'CVE-2026-152654'\n  condition: selection",
+          "yara": "rule CVE_CVE_2026_152654 { strings: $cve = \"CVE-2026-152654\" condition: any of them }",
+          "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-152654 Detection Signal\"; content:\"CVE-2026-152654\"; sid:3999999; rev:1;)"
+        }
+      }
+    },
+    {
+      "id": "cve-2026-155261",
+      "cve": "CVE-2026-155261",
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "severity": "EXPLOITED",
+      "cvss": 8.8,
+      "category": "web security",
+      "status": "CISA Known Exploited (Active Threat)",
+      "isHistoric": false,
+      "isZeroDay": true,
+      "disclosureDate": "2026-12-28",
+      "discoveredBy": {
+        "name": "Reported to CISA KEV Catalog",
+        "organization": "CISA / Threat Intelligence Community",
+        "role": "Vulnerability Monitoring",
+        "details": "CISA Known Exploited Vulnerabilities"
+      },
+      "affected": {
+        "vendor": "Disclosed Vendor",
+        "product": "Rocket Terminal Emulator",
+        "versions": "See CISA KEV security bulletin",
+        "ecosystem": "web security"
+      },
+      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "research": {
+        "rootCause": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+        "exploitMechanics": "Threat actors deliver targeted payloads triggering the flaw. Remediate immediately per vendor advisory.",
+        "diagram": "[ Attacker ] ---> [ Network Request ] ---> [ Rocket Terminal Emulator ] ---> [ State Compromise ]",
+        "technicalImpact": "Active exploitation observed across Internet-facing infrastructure.",
+        "cwe": "CWE-Other"
+      },
+      "remediation": {
+        "immediateAction": "Apply vendor security update or disconnect vulnerable device from public networks.",
+        "commands": [
+          "# Check vendor patch notes and apply latest security updates immediately",
+          "# Verify exposed service ports: nmap -sV -p- <target-host>"
+        ],
+        "mitigations": [
+          "Isolate affected host from untrusted subnets.",
+          "Review audit logs for anomalous connections."
+        ],
+        "detection": {
+          "sigma": "title: CVE-2026-155261 Potential Activity\nstatus: high\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cve: 'CVE-2026-155261'\n  condition: selection",
+          "yara": "rule CVE_CVE_2026_155261 { strings: $cve = \"CVE-2026-155261\" condition: any of them }",
+          "snort": "alert tcp any any -> any any (msg:\"CTF-ATLAS: CVE-2026-155261 Detection Signal\"; content:\"CVE-2026-155261\"; sid:3999999; rev:1;)"
+        }
+      }
     }
   ],
   "items": [
@@ -12409,7 +12553,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: 7z",
       "summary": "7z can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12421,7 +12565,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: R",
       "summary": "R can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12433,7 +12577,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aa-exec",
       "summary": "aa-exec can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12445,7 +12589,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ab",
       "summary": "ab can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12457,7 +12601,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: acr",
       "summary": "acr can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12469,7 +12613,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: agetty",
       "summary": "agetty can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12481,7 +12625,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: alpine",
       "summary": "alpine can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12493,7 +12637,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ansible-playbook",
       "summary": "ansible-playbook can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12505,7 +12649,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ansible-test",
       "summary": "ansible-test can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12517,7 +12661,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aoss",
       "summary": "aoss can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12529,7 +12673,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apache2",
       "summary": "apache2 can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12541,7 +12685,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apache2ctl",
       "summary": "apache2ctl can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12553,7 +12697,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apport-cli",
       "summary": "apport-cli can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12565,7 +12709,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apt",
       "summary": "apt can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12577,7 +12721,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: apt-get",
       "summary": "apt-get can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12589,7 +12733,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aptitude",
       "summary": "aptitude can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12601,7 +12745,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ar",
       "summary": "ar can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12613,7 +12757,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arch-nspawn",
       "summary": "arch-nspawn can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12625,7 +12769,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aria2c",
       "summary": "aria2c can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12637,7 +12781,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arj",
       "summary": "arj can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12649,7 +12793,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: arp",
       "summary": "arp can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12661,7 +12805,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: as",
       "summary": "as can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12673,7 +12817,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ascii-xfr",
       "summary": "ascii-xfr can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12685,7 +12829,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ascii85",
       "summary": "ascii85 can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12697,7 +12841,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: ash",
       "summary": "ash can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12709,7 +12853,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: aspell",
       "summary": "aspell can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12721,7 +12865,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: asterisk",
       "summary": "asterisk can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12733,7 +12877,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: at",
       "summary": "at can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12745,7 +12889,7 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: atobm",
       "summary": "atobm can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
@@ -12757,12 +12901,288 @@
       "kind": "TECHNIQUE",
       "title": "GTFOBins: autoconf",
       "summary": "autoconf can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f.",
-      "date": "2026-12-28T12:50:09.631Z",
+      "date": "2026-12-29T12:01:47.063Z",
       "severity": "high",
       "topic": "systems and exploitation",
       "source": "GTFOBins technique list",
       "sourceUrl": "https://gtfobins.github.io/gtfobins/autoconf/",
       "details": "autoconf can be leveraged for privilege escalation, shell spawning, or file read/write when SUID/sudo is misconfigured. Review SUID permissions: find / -perm -4000 -type f."
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-29T10-56-50-000Z",
+      "kind": "RESEARCH",
+      "title": "Microsoft Defender fails to block malicious sites on iPhones",
+      "summary": "",
+      "date": "2026-12-29T10:56:50.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-29T09-16-32-000Z",
+      "kind": "RESEARCH",
+      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "summary": "",
+      "date": "2026-12-29T09:16:32.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-29T08-14-58-000Z",
+      "kind": "RESEARCH",
+      "title": "Citrix discloses breach, urges customers to rotate credentials",
+      "summary": "",
+      "date": "2026-12-29T08:14:58.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T07-50-25-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "summary": "",
+      "date": "2026-12-29T07:50:25.000Z",
+      "severity": "info",
+      "topic": "software supply chain",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T04-18-04-000Z",
+      "kind": "RESEARCH",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "summary": "",
+      "date": "2026-12-29T04:18:04.000Z",
+      "severity": "info",
+      "topic": "binary exploitation",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T04-07-44-000Z",
+      "kind": "RESEARCH",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "summary": "",
+      "date": "2026-12-29T04:07:44.000Z",
+      "severity": "info",
+      "topic": "software supply chain",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T03-48-40-000Z",
+      "kind": "RESEARCH",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "summary": "",
+      "date": "2026-12-29T03:48:40.000Z",
+      "severity": "info",
+      "topic": "cloud and containers",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T03-36-54-000Z",
+      "kind": "RESEARCH",
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "summary": "",
+      "date": "2026-12-29T03:36:54.000Z",
+      "severity": "info",
+      "topic": "reverse engineering",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T03-18-00-000Z",
+      "kind": "RESEARCH",
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "summary": "",
+      "date": "2026-12-29T03:18:00.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T03-17-05-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "summary": "",
+      "date": "2026-12-29T03:17:05.000Z",
+      "severity": "info",
+      "topic": "web security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-29T03-01-25-000Z",
+      "kind": "RESEARCH",
+      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "summary": "",
+      "date": "2026-12-29T03:01:25.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T22-51-08-000Z",
+      "kind": "RESEARCH",
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "summary": "",
+      "date": "2026-12-28T22:51:08.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T21-37-41-000Z",
+      "kind": "RESEARCH",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "summary": "",
+      "date": "2026-12-28T21:37:41.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T19-59-35-000Z",
+      "kind": "RESEARCH",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "summary": "",
+      "date": "2026-12-28T19:59:35.000Z",
+      "severity": "info",
+      "topic": "binary exploitation",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-28T17-00-39-000Z",
+      "kind": "RESEARCH",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+      "summary": "",
+      "date": "2026-12-28T17:00:39.000Z",
+      "severity": "info",
+      "topic": "linux and systems",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-28T16-27-40-000Z",
+      "kind": "RESEARCH",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "summary": "",
+      "date": "2026-12-28T16:27:40.000Z",
+      "severity": "info",
+      "topic": "linux and systems",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-28T16-09-24-000Z",
+      "kind": "RESEARCH",
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "summary": "",
+      "date": "2026-12-28T16:09:24.000Z",
+      "severity": "info",
+      "topic": "software supply chain",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-28T16-04-50-000Z",
+      "kind": "RESEARCH",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "summary": "",
+      "date": "2026-12-28T16:04:50.000Z",
+      "severity": "info",
+      "topic": "software supply chain",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "details": ""
+    },
+    {
+      "id": "signal:the-hacker-news:2026-12-28T15-47-05-000Z",
+      "kind": "RESEARCH",
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "summary": "",
+      "date": "2026-12-28T15:47:05.000Z",
+      "severity": "info",
+      "topic": "binary exploitation",
+      "source": "The Hacker News Threat Intelligence",
+      "sourceUrl": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T15-45-22-000Z",
+      "kind": "RESEARCH",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "summary": "",
+      "date": "2026-12-28T15:45:22.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T15-23-54-000Z",
+      "kind": "RESEARCH",
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "summary": "",
+      "date": "2026-12-28T15:23:54.000Z",
+      "severity": "info",
+      "topic": "binary exploitation",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T14-39-18-000Z",
+      "kind": "RESEARCH",
+      "title": "Microsoft to disable Exchange Online basic auth by default in January",
+      "summary": "",
+      "date": "2026-12-28T14:39:18.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "details": ""
+    },
+    {
+      "id": "signal:bleepingcomputer:2026-12-28T13-28-56-000Z",
+      "kind": "RESEARCH",
+      "title": "Microsoft Teams now lets admins block custom file extensions",
+      "summary": "",
+      "date": "2026-12-28T13:28:56.000Z",
+      "severity": "info",
+      "topic": "general security",
+      "source": "BleepingComputer Vulnerability Disclosures",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "details": ""
     },
     {
       "id": "signal:bleepingcomputer:2026-12-28T12-23-41-000Z",
@@ -12775,6 +13195,19 @@
       "source": "BleepingComputer Vulnerability Disclosures",
       "sourceUrl": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
       "details": ""
+    },
+    {
+      "id": "signal:cisa-advisories:CVE-2026-139968",
+      "kind": "CVE",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "summary": "<p class=\"text-align-justify\">CISA has added three new vulnerabilities to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p> <ul type=\"disc\"> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-139968\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-139968\">CVE-2026-139968</a> Six Apart Movable Type Code Injectio",
+      "date": "2026-12-28T12:00:00.000Z",
+      "severity": "high",
+      "topic": "web security",
+      "source": "CISA Cybersecurity Advisories (US-CERT)",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "cve": "CVE-2026-139968",
+      "details": "<p class=\"text-align-justify\">CISA has added three new vulnerabilities to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p> <ul type=\"disc\"> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-139968\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-139968\">CVE-2026-139968</a> Six Apart Movable Type Code Injection Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-152654\" target=\"_blank\" title=\"https://www.cve.org/cverecord?id=cve-2026-152654\">CVE-2026-152654</a> SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-155"
     },
     {
       "id": "signal:the-hacker-news:2026-12-28T05-46-55-000Z",
@@ -12801,40 +13234,46 @@
       "details": ""
     },
     {
-      "id": "signal:the-hacker-news:2026-12-28T04-16-20-000Z",
-      "kind": "RESEARCH",
-      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-      "summary": "",
-      "date": "2026-12-28T04:16:20.000Z",
-      "severity": "info",
+      "id": "kev:CVE-2026-152654",
+      "kind": "KEV",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "date": "2026-12-28T00:00:00.000Z",
+      "severity": "exploited",
       "topic": "web security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-      "details": ""
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "cve": "CVE-2026-152654",
+      "product": "SMA1000 Appliances",
+      "details": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system."
     },
     {
-      "id": "signal:the-hacker-news:2026-12-28T03-49-24-000Z",
-      "kind": "RESEARCH",
-      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-      "summary": "",
-      "date": "2026-12-28T03:49:24.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "details": ""
+      "id": "kev:CVE-2026-139968",
+      "kind": "KEV",
+      "title": "Six Apart Movable Type Code Injection Vulnerability",
+      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "date": "2026-12-28T00:00:00.000Z",
+      "severity": "exploited",
+      "topic": "web security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "cve": "CVE-2026-139968",
+      "product": "Movable Type",
+      "details": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code."
     },
     {
-      "id": "signal:the-hacker-news:2026-12-28T03-04-29-000Z",
-      "kind": "RESEARCH",
-      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "summary": "",
-      "date": "2026-12-28T03:04:29.000Z",
-      "severity": "info",
-      "topic": "cryptography",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "details": ""
+      "id": "kev:CVE-2026-155261",
+      "kind": "KEV",
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "date": "2026-12-28T00:00:00.000Z",
+      "severity": "exploited",
+      "topic": "web security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "cve": "CVE-2026-155261",
+      "product": "Rocket Terminal Emulator",
+      "details": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts."
     },
     {
       "id": "signal:bleepingcomputer:2026-12-27T16-40-59-000Z",
@@ -12895,246 +13334,6 @@
       "topic": "cryptography",
       "source": "BleepingComputer Vulnerability Disclosures",
       "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-26T14-31-40-000Z",
-      "kind": "RESEARCH",
-      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-      "summary": "",
-      "date": "2026-12-26T14:31:40.000Z",
-      "severity": "info",
-      "topic": "linux and systems",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-26T08-47-44-000Z",
-      "kind": "RESEARCH",
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "summary": "",
-      "date": "2026-12-26T08:47:44.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-26T06-46-11-000Z",
-      "kind": "RESEARCH",
-      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-      "summary": "",
-      "date": "2026-12-26T06:46:11.000Z",
-      "severity": "info",
-      "topic": "web security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T22-10-54-000Z",
-      "kind": "RESEARCH",
-      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-      "summary": "",
-      "date": "2026-12-25T22:10:54.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T18-28-52-000Z",
-      "kind": "RESEARCH",
-      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
-      "summary": "",
-      "date": "2026-12-25T18:28:52.000Z",
-      "severity": "info",
-      "topic": "web security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T17-19-21-000Z",
-      "kind": "RESEARCH",
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "summary": "",
-      "date": "2026-12-25T17:19:21.000Z",
-      "severity": "info",
-      "topic": "linux and systems",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T15-53-47-000Z",
-      "kind": "RESEARCH",
-      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-      "summary": "",
-      "date": "2026-12-25T15:53:47.000Z",
-      "severity": "info",
-      "topic": "cloud and containers",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-25T15-21-32-000Z",
-      "kind": "RESEARCH",
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "summary": "",
-      "date": "2026-12-25T15:21:32.000Z",
-      "severity": "info",
-      "topic": "linux and systems",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T10-01-01-000Z",
-      "kind": "RESEARCH",
-      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
-      "summary": "",
-      "date": "2026-12-25T10:01:01.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T09-15-38-000Z",
-      "kind": "RESEARCH",
-      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
-      "summary": "",
-      "date": "2026-12-25T09:15:38.000Z",
-      "severity": "info",
-      "topic": "cryptography",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T06-53-34-000Z",
-      "kind": "RESEARCH",
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-      "summary": "",
-      "date": "2026-12-25T06:53:34.000Z",
-      "severity": "info",
-      "topic": "cryptography",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-      "details": ""
-    },
-    {
-      "id": "signal:the-hacker-news:2026-12-25T06-09-38-000Z",
-      "kind": "RESEARCH",
-      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-      "summary": "",
-      "date": "2026-12-25T06:09:38.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "The Hacker News Threat Intelligence",
-      "sourceUrl": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-24T20-35-45-000Z",
-      "kind": "RESEARCH",
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "summary": "",
-      "date": "2026-12-24T20:35:45.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-24T14-00-43-000Z",
-      "kind": "RESEARCH",
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "summary": "",
-      "date": "2026-12-24T14:00:43.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-24T13-02-50-000Z",
-      "kind": "RESEARCH",
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "summary": "",
-      "date": "2026-12-24T13:02:50.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-24T10-50-25-000Z",
-      "kind": "RESEARCH",
-      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-      "summary": "",
-      "date": "2026-12-24T10:50:25.000Z",
-      "severity": "info",
-      "topic": "reverse engineering",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-24T09-49-51-000Z",
-      "kind": "RESEARCH",
-      "title": "MongoDB warns of critical flaw enabling admin password resets",
-      "summary": "",
-      "date": "2026-12-24T09:49:51.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-23T20-56-29-000Z",
-      "kind": "RESEARCH",
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "summary": "",
-      "date": "2026-12-23T20:56:29.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-23T20-19-22-000Z",
-      "kind": "RESEARCH",
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "summary": "",
-      "date": "2026-12-23T20:19:22.000Z",
-      "severity": "info",
-      "topic": "reverse engineering",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "details": ""
-    },
-    {
-      "id": "signal:bleepingcomputer:2026-12-23T18-33-14-000Z",
-      "kind": "RESEARCH",
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "summary": "",
-      "date": "2026-12-23T18:33:14.000Z",
-      "severity": "info",
-      "topic": "general security",
-      "source": "BleepingComputer Vulnerability Disclosures",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
       "details": ""
     },
     {
@@ -13477,65 +13676,18 @@
       "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
       "cve": "CVE-2026-134905",
       "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-07.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service.</strong></p> <p>The following versions of Tenda Technology Co. HG15 are affected:</p> <ul> <li>Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">E"
-    },
-    {
-      "id": "signal:cisa-advisories:CVE-2026-133146",
-      "kind": "CVE",
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added three new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <div class=\"ListContainerWrapper SCXW129498037 BCX8\"> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-133146\" target=\"_blank\">CVE-2026-133146</a> Ping Identity PingAM Incom",
-      "date": "2026-12-17T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "cve": "CVE-2026-133146",
-      "details": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\"> <p>CISA has added three new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p> <div class=\"ListContainerWrapper SCXW129498037 BCX8\"> <ul> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-133146\" target=\"_blank\">CVE-2026-133146</a> Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability&nbsp;</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-151754\" target=\"_blank\">CVE-2026-151754</a> Barracuda Email Security Gateway OS Command Injection Vulnerability&nbsp;</li> <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-154269\" target=\"_blank\">CVE-2026-154269</a> Drupal"
-    },
-    {
-      "id": "signal:cisa-advisories:CVE-2026-147761",
-      "kind": "CVE",
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-08.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution.</strong></p> <p>The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected:</p> <ul> <li>ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-202",
-      "date": "2026-12-17T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "cve": "CVE-2026-147761",
-      "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-08.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution.</strong></p> <p>The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected:</p> <ul> <li>ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <td>v3 8.8</td> <td>To"
-    },
-    {
-      "id": "signal:cisa-advisories:CVE-2026-149932",
-      "kind": "CVE",
-      "title": "Tycon Systems TPDIN-SC48-20",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-09.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.</strong></p> <p>The following versions of Tycon Systems TPDIN-SC48-20 a",
-      "date": "2026-12-17T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-      "cve": "CVE-2026-149932",
-      "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-351-09.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.</strong></p> <p>The following versions of Tycon Systems TPDIN-SC48-20 are affected:</p> <ul> <li>TPDIN-SC48-20 V3 (switch board firmware) >=All versions|<3.2.0 (CVE-2026-149932, CVE-2026-149933, CVE-2026-149934, CVE-2026-149935, CVE-2026-149936, CVE-2026-149937)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\""
-    },
-    {
-      "id": "signal:cisa-advisories:CVE-2026-125131",
-      "kind": "CVE",
-      "title": "OFFIS DCMTK",
-      "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-01.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.</strong></p> <p>The following versions of OFFIS DCMTK are affected:</p> <ul> <li>Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131,",
-      "date": "2026-12-17T12:00:00.000Z",
-      "severity": "high",
-      "topic": "web security",
-      "source": "CISA Cybersecurity Advisories (US-CERT)",
-      "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-      "cve": "CVE-2026-125131",
-      "details": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-351-01.json\"><strong>View CSAF</strong></a></p> <h2>Summary</h2> <p><strong>Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition.</strong></p> <p>The following versions of OFFIS DCMTK are affected:</p> <ul> <li>Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031)</li> </ul> <div class=\"csaf-table\"> <table class=\"tablesaw tablesaw-stack\" data-tablesaw-mode=\"stack\" data-tablesaw-minimap> <thead> <tr> <th role=\"columnheader\" data-tablesaw-priority=\"persist\">CVSS</th> <th role=\"columnheader\">Vendor</th> <th role=\"columnheader\">Equipment</th> </tr> </thead> <tbody> <tr> <td>v3 7.5</td>"
     }
   ],
   "topicSignals": [
     {
       "topic": "web security",
-      "count": 86,
+      "count": 85,
       "reason": "Recent source activity is clustering around web security. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
+    },
+    {
+      "topic": "binary exploitation",
+      "count": 33,
+      "reason": "Recent source activity is clustering around binary exploitation. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "systems and exploitation",
@@ -13543,28 +13695,28 @@
       "reason": "Recent source activity is clustering around systems and exploitation. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
-      "topic": "binary exploitation",
-      "count": 29,
-      "reason": "Recent source activity is clustering around binary exploitation. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
-    },
-    {
       "topic": "general security",
-      "count": 24,
+      "count": 23,
       "reason": "Recent source activity is clustering around general security. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "cryptography",
-      "count": 15,
+      "count": 11,
       "reason": "Recent source activity is clustering around cryptography. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "linux and systems",
-      "count": 8,
+      "count": 7,
       "reason": "Recent source activity is clustering around linux and systems. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
+      "topic": "software supply chain",
+      "count": 4,
+      "reason": "Recent source activity is clustering around software supply chain. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
+    },
+    {
       "topic": "reverse engineering",
-      "count": 3,
+      "count": 2,
       "reason": "Recent source activity is clustering around reverse engineering. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
@@ -13573,14 +13725,14 @@
       "reason": "Recent source activity is clustering around digital forensics. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
-      "topic": "detection and response",
-      "count": 1,
-      "reason": "Recent source activity is clustering around detection and response. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
-    },
-    {
       "topic": "cloud and containers",
       "count": 1,
       "reason": "Recent source activity is clustering around cloud and containers. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
+    },
+    {
+      "topic": "detection and response",
+      "count": 1,
+      "reason": "Recent source activity is clustering around detection and response. Review the affected curriculum module, then add or deepen a lab rather than copying the advisory verbatim."
     },
     {
       "topic": "identity and access",
